@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>404 | Garis Suero</title>
+  <meta name="description" content="This page took an unexpected detour." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#07101d" />
+
+  <style>
+    :root {
+      --bg: #07101d;
+      --text: #f4f7fb;
+      --muted: #a9b7c9;
+      --muted-2: #7f90a7;
+      --line: rgba(255, 255, 255, .11);
+      --accent: #66d9c8;
+      --accent-2: #6ea8fe;
+      --accent-soft: rgba(102, 217, 200, .13);
+      --accent-glow: rgba(102, 217, 200, .20);
+      --shadow: 0 30px 90px rgba(0, 0, 0, .34);
+      --max-width: 1100px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 560px at 8% 10%, rgba(110, 168, 254, .16), transparent 65%),
+        radial-gradient(900px 560px at 92% 24%, var(--accent-glow), transparent 62%),
+        linear-gradient(180deg, #07101d 0%, #081321 48%, #07101d 100%);
+    }
+
+    a { color: inherit; }
+
+    .page {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+
+    .container {
+      width: min(var(--max-width), calc(100% - 42px));
+      margin-inline: auto;
+    }
+
+    header {
+      border-bottom: 1px solid rgba(255, 255, 255, .075);
+      background: rgba(7, 16, 29, .72);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      font-weight: 800;
+      letter-spacing: -.3px;
+    }
+
+    .brand-mark {
+      width: 37px;
+      height: 37px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(102, 217, 200, .34);
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .status {
+      color: var(--muted-2);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    main {
+      display: grid;
+      place-items: center;
+      padding: 56px 0;
+    }
+
+    .error-card {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(320px, .92fr);
+      gap: 34px;
+      align-items: center;
+      padding: clamp(32px, 6vw, 72px);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.025));
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    .error-card::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      z-index: -1;
+      border-radius: inherit;
+      background:
+        linear-gradient(145deg, rgba(102,217,200,.20), transparent 38%, rgba(110,168,254,.16));
+      filter: blur(28px);
+      opacity: .7;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 18px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .115em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(58px, 10vw, 112px);
+      line-height: .9;
+      letter-spacing: -6px;
+    }
+
+    .gradient-text {
+      color: transparent;
+      background: linear-gradient(100deg, var(--accent), #b4fff3 45%, var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .lead {
+      max-width: 620px;
+      margin: 24px 0 0;
+      color: var(--muted);
+      font-size: clamp(18px, 2.2vw, 21px);
+      line-height: 1.65;
+    }
+
+    .subtext {
+      margin: 14px 0 0;
+      color: var(--muted-2);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      min-height: 50px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 17px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      text-decoration: none;
+      font-weight: 760;
+      transition: transform .14s ease, border-color .14s ease, background .14s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      border-color: rgba(102, 217, 200, .28);
+      background: var(--accent);
+      color: #05221e;
+    }
+
+    .btn-primary:hover {
+      background: #7ce9d9;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, .045);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(255, 255, 255, .23);
+      background: rgba(255, 255, 255, .075);
+    }
+
+    .terminal {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(3, 8, 15, .62);
+      box-shadow: 0 18px 54px rgba(0, 0, 0, .24);
+    }
+
+    .terminal-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 13px 15px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, .035);
+    }
+
+    .terminal-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .22);
+    }
+
+    .terminal-body {
+      padding: 22px;
+      color: #c9d6e6;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .prompt { color: var(--accent); }
+    .path { color: var(--accent-2); }
+    .error { color: #ff9b9b; }
+    .warning { color: #ffd479; }
+    .comment { color: var(--muted-2); }
+
+    .cursor {
+      display: inline-block;
+      width: 8px;
+      height: 1.1em;
+      margin-left: 3px;
+      vertical-align: -2px;
+      background: var(--accent);
+      animation: blink 1s steps(1) infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    footer {
+      padding: 28px 0 38px;
+      color: var(--muted-2);
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+
+    .footer-inner a {
+      text-decoration: none;
+    }
+
+    .footer-inner a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 850px) {
+      .error-card {
+        grid-template-columns: 1fr;
+      }
+
+      .terminal {
+        order: -1;
+      }
+
+      h1 {
+        letter-spacing: -4px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .container {
+        width: min(var(--max-width), calc(100% - 28px));
+      }
+
+      .status {
+        display: none;
+      }
+
+      main {
+        padding: 34px 0;
+      }
+
+      .error-card {
+        padding: 26px;
+        border-radius: 20px;
+      }
+
+      .actions {
+        flex-direction: column;
+      }
+
+      .actions .btn {
+        width: 100%;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cursor {
+        animation: none;
+      }
+
+      * {
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <header>
+      <div class="container nav">
+        <a class="brand" href="/" aria-label="Return to the homepage">
+          <span class="brand-mark">GS</span>
+          <span>Garis Suero</span>
+        </a>
+
+        <span class="status">HTTP 404 · Definitely not a feature</span>
+      </div>
+    </header>
+
+    <main>
+      <div class="container">
+        <section class="error-card">
+          <div>
+            <p class="eyebrow">Page not found</p>
+
+            <h1><span class="gradient-text">404</span></h1>
+
+            <p class="lead">
+              This page has been promoted to a distributed system and is currently
+              unavailable in this region.
+            </p>
+
+            <p class="subtext">
+              We checked the cache, the queue, and even blamed DNS. Still nothing.
+            </p>
+
+            <div class="actions">
+              <a class="btn btn-primary" href="/">Return to production</a>
+              <a class="btn btn-secondary"
+                 href="https://www.linkedin.com/in/garissuero/"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                Escalate to LinkedIn
+              </a>
+            </div>
+          </div>
+
+          <aside class="terminal" aria-label="Humorous terminal output">
+            <div class="terminal-bar" aria-hidden="true">
+              <span class="terminal-dot"></span>
+              <span class="terminal-dot"></span>
+              <span class="terminal-dot"></span>
+            </div>
+
+            <div class="terminal-body">
+              <div><span class="prompt">$</span> curl <span class="path">garissuero.me/this-page</span></div>
+              <div class="error">404: resource not found</div>
+              <br />
+              <div><span class="prompt">$</span> kubectl get page</div>
+              <div class="warning">No resources found in default namespace.</div>
+              <br />
+              <div><span class="prompt">$</span> git blame</div>
+              <div class="comment">fatal: everyone is suddenly in a meeting</div>
+              <br />
+              <div><span class="prompt">$</span> cd /home<span class="cursor"></span></div>
+            </div>
+          </aside>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <div>© <span id="year"></span> Garis Suero</div>
+        <div>
+          <a href="/">Home</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
