@@ -1,2 +1,5 @@
 # Serve the custom error page while preserving the original 404 status code.
 ErrorDocument 404 /404.html
+
+# Preserve the original birthday link.
+RedirectMatch 301 ^/gabriela25/?$ /gaby25/
